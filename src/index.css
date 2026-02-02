@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@theme {
+  --animate-blob: blob 7s infinite;
+  --animate-tilt: tilt 10s infinite linear;
+
+  @keyframes blob {
+    0% {
+      transform: translate(0px, 0px) scale(1);
+    }
+
+    33% {
+      transform: translate(30px, -50px) scale(1.1);
+    }
+
+    66% {
+      transform: translate(-20px, 20px) scale(0.9);
+    }
+
+    100% {
+      transform: translate(0px, 0px) scale(1);
+    }
+  }
+
+  @keyframes tilt {
+
+    0%,
+    50%,
+    100% {
+      transform: rotate(0deg);
+    }
+
+    25% {
+      transform: rotate(0.5deg);
+    }
+
+    75% {
+      transform: rotate(-0.5deg);
+    }
+  }
+
+  --shadow-soft: 0 4px 20px -2px rgba(81, 75, 137, 0.08);
+  --shadow-soft-lg: 0 10px 40px -5px rgba(81, 75, 137, 0.12);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: 'Inter', 'Outfit', sans-serif;
+  /* Cleaner modern font */
+  color-scheme: light;
+  /* Switching to LIGHT mode */
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #F8FAFC;
+  background-image:
+    radial-gradient(at 0% 0%, hsla(225, 39%, 30%, 0.05) 0, transparent 50%),
+    radial-gradient(at 50% 0%, hsla(225, 39%, 20%, 0.05) 0, transparent 50%),
+    radial-gradient(at 100% 0%, hsla(225, 39%, 10%, 0.05) 0, transparent 50%);
+  color: #1e293b;
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.bg-dot-pattern {
+  background-image: radial-gradient(#cbd5e1 0.5px, transparent 0.5px);
+  background-size: 24px 24px;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Custom scrollbar - darker for light theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Custom scrollbar class for components */
+.custom-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Text overflow utilities */
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Ensure flex and grid children respect overflow */
+.flex>*,
+.grid>* {
+  min-width: 0;
+}
+
+/* Ensure main rounded container clips content properly */
+main[class*="rounded-"] {
+  overflow: hidden !important;
+}
+
+/* Ensure content respects container boundaries */
+main[class*="rounded-"]>* {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Dashboard layout - ensure all content respects sidebar boundary */
+.dashboard-content {
+  box-sizing: border-box;
+}
+
+/* Prevent any content from overlapping the fixed sidebar */
+@media (min-width: 768px) {
+  .dashboard-content>* {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation: fadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Legacy shadow classes if needed elsewhere */
+.shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+.shadow-soft-lg {
+  box-shadow: var(--shadow-soft-lg);
+}
+
+/* Glass Panel Utility */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.glow-indigo {
+  filter: blur(80px);
+  background: radial-gradient(circle, #818cf8 0%, transparent 70%);
+  opacity: 0.15;
+}
+
+.glow-purple {
+  filter: blur(80px);
+  background: radial-gradient(circle, #a855f7 0%, transparent 70%);
+  opacity: 0.15;
+}
